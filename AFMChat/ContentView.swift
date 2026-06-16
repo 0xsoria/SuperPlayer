@@ -7,7 +7,7 @@ struct ContentView: View {
 
     var body: some View {
         Group {
-            if #available(iOS 18.1, macOS 15.1, *) {
+            if #available(iOS 26, macOS 26, *) {
                 switch SystemLanguageModel.default.availability {
                 case .available:
                     splitView
@@ -17,7 +17,7 @@ struct ContentView: View {
                     unavailableView(reason: .deviceNotEligible)
                 }
             } else {
-                Text("Apple Foundation Models requires iOS 18.1 or macOS 15.1 or later.")
+                Text("Apple Foundation Models requires iOS 26 or macOS 26 or later.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
                     .padding()
@@ -25,7 +25,7 @@ struct ContentView: View {
         }
     }
 
-    @available(iOS 18.1, macOS 15.1, *)
+    @available(iOS 26, macOS 26, *)
     private var splitView: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView()
@@ -50,7 +50,7 @@ struct ContentView: View {
         }
     }
 
-    @available(iOS 18.1, macOS 15.1, *)
+    @available(iOS 26, macOS 26, *)
     private func unavailableView(reason: SystemLanguageModel.Availability.UnavailableReason) -> some View {
         VStack(spacing: 20) {
             Image(systemName: "brain.filled.head.profile")
