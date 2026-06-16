@@ -107,10 +107,15 @@ final class ConversationStore {
         return newSession
     }
 
-    private func buildOptions(from settings: ModelSettings) -> LanguageModelSession.GenerationOptions {
-        var options = LanguageModelSession.GenerationOptions()
-        if settings.useTemperature {
-            options.temperature = settings.temperature
+    private func buildOptions(from settings: ModelSettings) -> GenerationOptions {
+        var options = GenerationOptions()
+        switch settings.samplingMode {
+        case .greedy:
+            options.samplingMode = .greedy
+        case .random:
+            let temperature = settings.useTemperature ? settings.temperature : nil
+            let seed = settings.useSeed ? settings.seed : nil
+            options.samplingMode = .random(temperature: temperature, seed: seed)
         }
         if settings.useMaxTokens {
             options.maximumResponseTokens = settings.maximumResponseTokens

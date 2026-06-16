@@ -21,23 +21,47 @@ struct ModelSettingsView: View {
                 }
 
                 Section {
-                    Toggle("Custom Temperature", isOn: $settings.useTemperature)
-                    if settings.useTemperature {
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack {
-                                Text("Temperature")
-                                Spacer()
-                                Text(String(format: "%.2f", settings.temperature))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
+                    Picker("Mode", selection: $settings.samplingMode) {
+                        ForEach(ModelSettings.SamplingModeSelection.allCases, id: \.self) { mode in
+                            Text(mode.rawValue).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    if settings.samplingMode == .random {
+                        Toggle("Custom Temperature", isOn: $settings.useTemperature)
+                        if settings.useTemperature {
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack {
+                                    Text("Temperature")
+                                    Spacer()
+                                    Text(String(format: "%.2f", settings.temperature))
+                                        .monospacedDigit()
+                                        .foregroundStyle(.secondary)
+                                }
+                                Slider(value: $settings.temperature, in: 0.0...2.0, step: 0.01)
                             }
-                            Slider(value: $settings.temperature, in: 0.0...2.0, step: 0.01)
+                        }
+
+                        Toggle("Custom Seed", isOn: $settings.useSeed)
+                        if settings.useSeed {
+                            HStack {
+                                Text("Seed")
+                                Spacer()
+                                TextField("0", value: $settings.seed, format: .number)
+                                    .multilineTextAlignment(.trailing)
+                                    .monospacedDigit()
+                                    #if os(iOS)
+                                    .keyboardType(.numberPad)
+                                    #endif
+                                    .frame(width: 100)
+                            }
                         }
                     }
                 } header: {
-                    Text("Temperature")
+                    Text("Sampling Mode")
                 } footer: {
-                    Text("Controls randomness. Lower values are more deterministic; higher values are more creative.")
+                    samplingFooter
                 }
 
                 Section {
@@ -88,7 +112,17 @@ struct ModelSettingsView: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 420, minHeight: 520)
+        .frame(minWidth: 420, minHeight: 560)
         #endif
+    }
+
+    @ViewBuilder
+    private var samplingFooter: some View {
+        switch settings.samplingMode {
+        case .greedy:
+            Text("Greedy always picks the highest-probability token. Responses are fully deterministic.")
+        case .random:
+            Text("Random sampling picks tokens proportionally to their probability. Temperature scales the distribution — lower is more focused, higher is more creative. Seed makes results reproducible.")
+        }
     }
 }
