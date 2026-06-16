@@ -59,11 +59,23 @@ final class ConversationStore {
 
         do {
             let options = buildOptions(from: conversation.settings)
+            let transcriptCountBefore = session.transcript.entries.count
             let stream = session.streamResponse(to: text, options: options)
             for try await partial in stream {
                 conversation.messages[assistantIndex].content = partial.content
             }
             conversation.messages[assistantIndex].isStreaming = false
+            let newEntries = session.transcript.entries.dropFirst(transcriptCountBefore)
+            conversation.messages[assistantIndex].transcriptEntries = newEntries.map { entry in
+                switch entry {
+                case .request(let segments):
+                    return "▶ Request\n" + segments.map(\.description).joined(separator: "\n")
+                case .response(let segments):
+                    return "◀ Response\n" + segments.map(\.description).joined(separator: "\n")
+                @unknown default:
+                    return entry.debugDescription
+                }
+            }
         } catch {
             conversation.messages[assistantIndex].content = error.localizedDescription
             conversation.messages[assistantIndex].isStreaming = false

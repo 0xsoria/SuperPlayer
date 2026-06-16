@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MessageBubble: View {
     let message: ChatMessage
+    @State private var transcriptExpanded = false
 
     private var isUser: Bool { message.role == .user }
 
@@ -9,11 +10,12 @@ struct MessageBubble: View {
         HStack(alignment: .bottom, spacing: 8) {
             if isUser { Spacer(minLength: 60) }
 
-            VStack(alignment: isUser ? .trailing : .leading, spacing: 4) {
+            VStack(alignment: isUser ? .trailing : .leading, spacing: 6) {
                 bubbleContent
+
                 if message.isStreaming {
                     HStack(spacing: 4) {
-                        ForEach(0..<3, id: \.self) { i in
+                        ForEach(0..<3, id: \.self) { _ in
                             Circle()
                                 .frame(width: 6, height: 6)
                                 .foregroundStyle(.secondary)
@@ -21,6 +23,10 @@ struct MessageBubble: View {
                         }
                     }
                     .padding(.leading, isUser ? 0 : 4)
+                }
+
+                if !isUser && !message.transcriptEntries.isEmpty {
+                    transcriptDisclosure
                 }
             }
 
@@ -34,12 +40,51 @@ struct MessageBubble: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .background(bubbleBackground)
-            .foregroundStyle(bubbleForeground)
-            .clipShape(BubbleShape(isUser: isUser))
+            .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay(
-                BubbleShape(isUser: isUser)
+                RoundedRectangle(cornerRadius: 18)
                     .stroke(message.isError ? Color.red.opacity(0.3) : Color.clear, lineWidth: 1)
             )
+    }
+
+    private var transcriptDisclosure: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    transcriptExpanded.toggle()
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: transcriptExpanded ? "chevron.down" : "chevron.right")
+                        .font(.caption2.bold())
+                    Text("Transcript")
+                        .font(.caption)
+                        .fontWeight(.medium)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+
+            if transcriptExpanded {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(message.transcriptEntries.indices, id: \.self) { i in
+                        Text(message.transcriptEntries[i])
+                            .font(.caption)
+                            .monospaced()
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(10)
+                            .background(.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+                    }
+                }
+                .padding(.top, 4)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
     }
 
     @ViewBuilder
@@ -51,27 +96,5 @@ struct MessageBubble: View {
         } else {
             Color.secondary.opacity(0.15)
         }
-    }
-
-    private var bubbleForeground: HierarchicalShapeStyle {
-        isUser && !message.isError ? .primary : .primary
-    }
-}
-
-private struct BubbleShape: Shape {
-    let isUser: Bool
-    let cornerRadius: CGFloat = 18
-    let tailRadius: CGFloat = 6
-
-    func path(in rect: CGRect) -> Path {
-        let r = min(cornerRadius, rect.height / 2)
-        var path = Path()
-
-        if isUser {
-            path.addRoundedRect(in: rect, cornerSize: CGSize(width: r, height: r))
-        } else {
-            path.addRoundedRect(in: rect, cornerSize: CGSize(width: r, height: r))
-        }
-        return path
     }
 }
