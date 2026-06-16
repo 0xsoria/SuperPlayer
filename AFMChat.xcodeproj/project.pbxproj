@@ -1,0 +1,536 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA010101010101010101FF01 /* AFMChatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000101010101010101FF01 /* AFMChatApp.swift */; };
+		AA010101010101010101FF02 /* AFMChatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000101010101010101FF01 /* AFMChatApp.swift */; };
+		AA010102010101010101FF01 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000102010101010101FF01 /* ContentView.swift */; };
+		AA010102010101010101FF02 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000102010101010101FF01 /* ContentView.swift */; };
+		AA010103010101010101FF01 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000103010101010101FF01 /* ChatMessage.swift */; };
+		AA010103010101010101FF02 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000103010101010101FF01 /* ChatMessage.swift */; };
+		AA010104010101010101FF01 /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000104010101010101FF01 /* Conversation.swift */; };
+		AA010104010101010101FF02 /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000104010101010101FF01 /* Conversation.swift */; };
+		AA010105010101010101FF01 /* ModelSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000105010101010101FF01 /* ModelSettings.swift */; };
+		AA010105010101010101FF02 /* ModelSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000105010101010101FF01 /* ModelSettings.swift */; };
+		AA010106010101010101FF01 /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000106010101010101FF01 /* ConversationStore.swift */; };
+		AA010106010101010101FF02 /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000106010101010101FF01 /* ConversationStore.swift */; };
+		AA010107010101010101FF01 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000107010101010101FF01 /* SidebarView.swift */; };
+		AA010107010101010101FF02 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000107010101010101FF01 /* SidebarView.swift */; };
+		AA010108010101010101FF01 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000108010101010101FF01 /* ChatView.swift */; };
+		AA010108010101010101FF02 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000108010101010101FF01 /* ChatView.swift */; };
+		AA010109010101010101FF01 /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000109010101010101FF01 /* MessageBubble.swift */; };
+		AA010109010101010101FF02 /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000109010101010101FF01 /* MessageBubble.swift */; };
+		AA01010A010101010101FF01 /* ChatInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010A010101010101FF01 /* ChatInputView.swift */; };
+		AA01010A010101010101FF02 /* ChatInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010A010101010101FF01 /* ChatInputView.swift */; };
+		AA01010B010101010101FF01 /* ModelSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010B010101010101FF01 /* ModelSettingsView.swift */; };
+		AA01010B010101010101FF02 /* ModelSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010B010101010101FF01 /* ModelSettingsView.swift */; };
+		AA0201AA020201AA020201AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0200AA020200AA020200AA /* Assets.xcassets */; };
+		AA0202AA020202AA020202AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0200AA020200AA020200AA /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA000101010101010101FF01 /* AFMChatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AFMChatApp.swift; sourceTree = "<group>"; };
+		AA000102010101010101FF01 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA000103010101010101FF01 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		AA000104010101010101FF01 /* Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conversation.swift; sourceTree = "<group>"; };
+		AA000105010101010101FF01 /* ModelSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSettings.swift; sourceTree = "<group>"; };
+		AA000106010101010101FF01 /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
+		AA000107010101010101FF01 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		AA000108010101010101FF01 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		AA000109010101010101FF01 /* MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubble.swift; sourceTree = "<group>"; };
+		AA00010A010101010101FF01 /* ChatInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputView.swift; sourceTree = "<group>"; };
+		AA00010B010101010101FF01 /* ModelSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSettingsView.swift; sourceTree = "<group>"; };
+		AA0200AA020200AA020200AA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA0300AA030300AA030300AA /* iOS Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0301AA030301AA030301AA /* AFMChat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AFMChat.entitlements; sourceTree = "<group>"; };
+		AA0400AA040400AA040400AA /* macOS Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0401AA040401AA040401AA /* AFMChat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AFMChat.entitlements; sourceTree = "<group>"; };
+		AA0500AA050500AA050500AA /* AFMChat.app (iOS) */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AFMChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0600AA060600AA060600AA /* AFMChat.app (macOS) */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AFMChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0700AA070700AA070700AA /* Frameworks (iOS) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0800AA080800AA080800AA /* Frameworks (macOS) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0900AA090900AA090900AA /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				AA0A00AA0A0A00AA0A0A00AA /* AFMChat */,
+				AA0B00AA0B0B00AA0B0B00AA /* iOS */,
+				AA0C00AA0C0C00AA0C0C00AA /* macOS */,
+				AA0D00AA0D0D00AA0D0D00AA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0A00AA0A0A00AA0A0A00AA /* AFMChat */ = {
+			isa = PBXGroup;
+			children = (
+				AA000101010101010101FF01 /* AFMChatApp.swift */,
+				AA000102010101010101FF01 /* ContentView.swift */,
+				AA0A01AA0A0A01AA0A0A01AA /* Models */,
+				AA0A02AA0A0A02AA0A0A02AA /* ViewModels */,
+				AA0A03AA0A0A03AA0A0A03AA /* Views */,
+				AA0200AA020200AA020200AA /* Assets.xcassets */,
+			);
+			path = AFMChat;
+			sourceTree = "<group>";
+		};
+		AA0A01AA0A0A01AA0A0A01AA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA000103010101010101FF01 /* ChatMessage.swift */,
+				AA000104010101010101FF01 /* Conversation.swift */,
+				AA000105010101010101FF01 /* ModelSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA0A02AA0A0A02AA0A0A02AA /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AA000106010101010101FF01 /* ConversationStore.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AA0A03AA0A0A03AA0A0A03AA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AA000107010101010101FF01 /* SidebarView.swift */,
+				AA000108010101010101FF01 /* ChatView.swift */,
+				AA000109010101010101FF01 /* MessageBubble.swift */,
+				AA00010A010101010101FF01 /* ChatInputView.swift */,
+				AA00010B010101010101FF01 /* ModelSettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA0B00AA0B0B00AA0B0B00AA /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				AA0300AA030300AA030300AA /* iOS Info.plist */,
+				AA0301AA030301AA030301AA /* AFMChat.entitlements */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		AA0C00AA0C0C00AA0C0C00AA /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				AA0400AA040400AA040400AA /* macOS Info.plist */,
+				AA0401AA040401AA040401AA /* AFMChat.entitlements */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		AA0D00AA0D0D00AA0D0D00AA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0500AA050500AA050500AA /* AFMChat.app (iOS) */,
+				AA0600AA060600AA060600AA /* AFMChat.app (macOS) */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA1000AA101000AA101000AA /* iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA1100AA111100AA111100AA /* Build configuration list for PBXNativeTarget "iOS" */;
+			buildPhases = (
+				AA1200AA121200AA121200AA /* Sources */,
+				AA0700AA070700AA070700AA /* Frameworks */,
+				AA1300AA131300AA131300AA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iOS;
+			productName = AFMChat;
+			productReference = AA0500AA050500AA050500AA /* AFMChat.app (iOS) */;
+			productType = "com.apple.product-type.application";
+		};
+		AA1001AA101001AA101001AA /* macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA1101AA111101AA111101AA /* Build configuration list for PBXNativeTarget "macOS" */;
+			buildPhases = (
+				AA1201AA121201AA121201AA /* Sources */,
+				AA0800AA080800AA080800AA /* Frameworks */,
+				AA1301AA131301AA131301AA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = macOS;
+			productName = AFMChat;
+			productReference = AA0600AA060600AA060600AA /* AFMChat.app (macOS) */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA1400AA141400AA141400AA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AA1000AA101000AA101000AA = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					AA1001AA101001AA101001AA = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = AA1402AA141402AA141402AA /* Build configuration list for PBXProject "AFMChat" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0900AA090900AA090900AA;
+			productRefGroup = AA0D00AA0D0D00AA0D0D00AA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA1000AA101000AA101000AA /* iOS */,
+				AA1001AA101001AA101001AA /* macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA1300AA131300AA131300AA /* Resources (iOS) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0201AA020201AA020201AA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA1301AA131301AA131301AA /* Resources (macOS) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0202AA020202AA020202AA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA1200AA121200AA121200AA /* Sources (iOS) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010101010101010101FF01 /* AFMChatApp.swift in Sources */,
+				AA010102010101010101FF01 /* ContentView.swift in Sources */,
+				AA010103010101010101FF01 /* ChatMessage.swift in Sources */,
+				AA010104010101010101FF01 /* Conversation.swift in Sources */,
+				AA010105010101010101FF01 /* ModelSettings.swift in Sources */,
+				AA010106010101010101FF01 /* ConversationStore.swift in Sources */,
+				AA010107010101010101FF01 /* SidebarView.swift in Sources */,
+				AA010108010101010101FF01 /* ChatView.swift in Sources */,
+				AA010109010101010101FF01 /* MessageBubble.swift in Sources */,
+				AA01010A010101010101FF01 /* ChatInputView.swift in Sources */,
+				AA01010B010101010101FF01 /* ModelSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA1201AA121201AA121201AA /* Sources (macOS) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010101010101010101FF02 /* AFMChatApp.swift in Sources */,
+				AA010102010101010101FF02 /* ContentView.swift in Sources */,
+				AA010103010101010101FF02 /* ChatMessage.swift in Sources */,
+				AA010104010101010101FF02 /* Conversation.swift in Sources */,
+				AA010105010101010101FF02 /* ModelSettings.swift in Sources */,
+				AA010106010101010101FF02 /* ConversationStore.swift in Sources */,
+				AA010107010101010101FF02 /* SidebarView.swift in Sources */,
+				AA010108010101010101FF02 /* ChatView.swift in Sources */,
+				AA010109010101010101FF02 /* MessageBubble.swift in Sources */,
+				AA01010A010101010101FF02 /* ChatInputView.swift in Sources */,
+				AA01010B010101010101FF02 /* ModelSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA1500AA151500AA151500AA /* Debug (Project) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AA1501AA151501AA151501AA /* Release (Project) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		AA1600AA161600AA161600AA /* Debug (iOS) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/AFMChat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.soria.AFMChat;
+				PRODUCT_NAME = AFMChat;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA1601AA161601AA161601AA /* Release (iOS) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/AFMChat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.soria.AFMChat;
+				PRODUCT_NAME = AFMChat;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA1700AA171700AA171700AA /* Debug (macOS) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/AFMChat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.soria.AFMChat;
+				PRODUCT_NAME = AFMChat;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA1701AA171701AA171701AA /* Release (macOS) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/AFMChat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.soria.AFMChat;
+				PRODUCT_NAME = AFMChat;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA1402AA141402AA141402AA /* Build configuration list for PBXProject "AFMChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA1500AA151500AA151500AA /* Debug */,
+				AA1501AA151501AA151501AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA1100AA111100AA111100AA /* Build configuration list for PBXNativeTarget "iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA1600AA161600AA161600AA /* Debug */,
+				AA1601AA161601AA161601AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA1101AA111101AA111101AA /* Build configuration list for PBXNativeTarget "macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA1700AA171700AA171700AA /* Debug */,
+				AA1701AA171701AA171701AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = AA1400AA141400AA141400AA /* Project object */;
+}
