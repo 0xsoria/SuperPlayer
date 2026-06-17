@@ -59,23 +59,15 @@ final class ConversationStore {
 
         do {
             let options = buildOptions(from: conversation.settings)
-            let transcriptCountBefore = session.transcript.entries.count
+            let countBefore = session.transcript.count
             let stream = session.streamResponse(to: text, options: options)
             for try await partial in stream {
                 conversation.messages[assistantIndex].content = partial.content
             }
             conversation.messages[assistantIndex].isStreaming = false
-            let newEntries = session.transcript.entries.dropFirst(transcriptCountBefore)
-            conversation.messages[assistantIndex].transcriptEntries = newEntries.map { entry in
-                switch entry {
-                case .request(let segments):
-                    return "▶ Request\n" + segments.map(\.description).joined(separator: "\n")
-                case .response(let segments):
-                    return "◀ Response\n" + segments.map(\.description).joined(separator: "\n")
-                @unknown default:
-                    return entry.debugDescription
-                }
-            }
+            conversation.messages[assistantIndex].transcriptEntries = session.transcript
+                .dropFirst(countBefore)
+                .map(transcriptEntryDescription)
         } catch {
             conversation.messages[assistantIndex].content = error.localizedDescription
             conversation.messages[assistantIndex].isStreaming = false
@@ -120,18 +112,38 @@ final class ConversationStore {
     }
 
     private func buildOptions(from settings: ModelSettings) -> GenerationOptions {
-        var options = GenerationOptions()
+        let sampling: GenerationOptions.SamplingMode
         switch settings.samplingMode {
         case .greedy:
-            options.samplingMode = .greedy
-        case .random:
-            let temperature = settings.useTemperature ? settings.temperature : nil
-            let seed = settings.useSeed ? settings.seed : nil
-            options.samplingMode = .random(temperature: temperature, seed: seed)
+            sampling = .greedy
+        case .randomTop:
+            sampling = .random(top: settings.top, seed: settings.useSeed ? settings.seed : nil)
+        case .randomProbabilityThreshold:
+            sampling = .random(probabilityThreshold: settings.probabilityThreshold, seed: settings.useSeed ? settings.seed : nil)
         }
-        if settings.useMaxTokens {
-            options.maximumResponseTokens = settings.maximumResponseTokens
+        return GenerationOptions(
+            samplingMode: sampling,
+            temperature: settings.useTemperature ? settings.temperature : nil,
+            maximumResponseTokens: settings.useMaxTokens ? settings.maximumResponseTokens : nil
+        )
+    }
+
+    private func transcriptEntryDescription(_ entry: Transcript.Entry) -> String {
+        switch entry {
+        case .instructions(let i):
+            return "▶ Instructions\n\(i)"
+        case .prompt(let p):
+            return "▶ Prompt\n\(p)"
+        case .response(let r):
+            return "◀ Response\n\(r)"
+        case .toolCalls(let tc):
+            return "⚙ Tool Calls\n\(tc)"
+        case .toolOutput(let o):
+            return "⚙ Tool Output\n\(o)"
+        case .reasoning(let r):
+            return "💭 Reasoning\n\(r)"
+        @unknown default:
+            return String(describing: entry)
         }
-        return options
     }
 }
